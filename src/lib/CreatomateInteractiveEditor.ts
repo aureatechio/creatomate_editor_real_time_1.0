@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client';
 import { Editor } from '../components/Editor';
 import type { EditorConfig, CreatomateInteractiveEditorAPI } from '../types/editor.types';
 import type { Modifications, CompositionSource } from '../types/preview.types';
-import { useEditorStore } from '../store/editorStore';
 
 /**
  * Creatomate Interactive Editor
@@ -125,9 +124,10 @@ export class CreatomateInteractiveEditor implements CreatomateInteractiveEditorA
    */
   getModifications(): Modifications {
     // Obter do store Zustand via window global
-    const store = (window as any).__editorStore as typeof useEditorStore | undefined;
-    if (store?.getState) {
-      return store.getState().currentModifications;
+    const store = (window as any).__editorStore as { getState?: () => { currentModifications?: Modifications } } | undefined;
+    const state = store?.getState?.();
+    if (state?.currentModifications) {
+      return state.currentModifications;
     }
     return {};
   }
@@ -177,9 +177,12 @@ export class CreatomateInteractiveEditor implements CreatomateInteractiveEditorA
    * Aplicar modificações externamente (JSON de modificações no formato interno).
    */
   applyModifications(mods: Modifications): void {
-    const store = (window as any).__editorStore as typeof useEditorStore | undefined;
-    if (store?.getState) {
-      store.getState().setModifications(mods, 'ui');
+    const store = (window as any).__editorStore as {
+      getState?: () => { setModifications?: (m: Modifications, s?: 'ui' | 'preview') => void };
+    } | undefined;
+    const state = store?.getState?.();
+    if (state?.setModifications) {
+      state.setModifications(mods, 'ui');
     }
   }
 
@@ -196,9 +199,9 @@ export class CreatomateInteractiveEditor implements CreatomateInteractiveEditorA
       throw new Error('templateId é obrigatório para render.');
     }
 
-    const store = (window as any).__editorStore as typeof useEditorStore | undefined;
-    const currentMods =
-      store?.getState ? store.getState().currentModifications : ({} as Modifications);
+    const store = (window as any).__editorStore as { getState?: () => { currentModifications?: Modifications } } | undefined;
+    const state = store?.getState?.();
+    const currentMods = state?.currentModifications ?? ({} as Modifications);
 
     const body = {
       template_id: templateId,
