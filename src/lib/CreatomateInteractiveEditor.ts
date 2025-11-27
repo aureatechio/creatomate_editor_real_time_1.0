@@ -125,8 +125,8 @@ export class CreatomateInteractiveEditor implements CreatomateInteractiveEditorA
    */
   getModifications(): Modifications {
     // Obter do store Zustand via window global
-    const store = (window as any).__editorStore;
-    if (store && store.getState) {
+    const store = (window as any).__editorStore as typeof useEditorStore | undefined;
+    if (store?.getState) {
       return store.getState().currentModifications;
     }
     return {};
@@ -177,8 +177,8 @@ export class CreatomateInteractiveEditor implements CreatomateInteractiveEditorA
    * Aplicar modificações externamente (JSON de modificações no formato interno).
    */
   applyModifications(mods: Modifications): void {
-    const store = (window as any).__editorStore as ReturnType<typeof useEditorStore> | undefined;
-    if (store && store.getState) {
+    const store = (window as any).__editorStore as typeof useEditorStore | undefined;
+    if (store?.getState) {
       store.getState().setModifications(mods, 'ui');
     }
   }
@@ -196,9 +196,9 @@ export class CreatomateInteractiveEditor implements CreatomateInteractiveEditorA
       throw new Error('templateId é obrigatório para render.');
     }
 
-    const store = (window as any).__editorStore as ReturnType<typeof useEditorStore> | undefined;
+    const store = (window as any).__editorStore as typeof useEditorStore | undefined;
     const currentMods =
-      store && store.getState ? store.getState().currentModifications : ({} as Modifications);
+      store?.getState ? store.getState().currentModifications : ({} as Modifications);
 
     const body = {
       template_id: templateId,

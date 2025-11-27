@@ -60,8 +60,6 @@ export function InteractiveCanvas({ config }: InteractiveCanvasProps) {
     setDuration,
     currentTime,
     setCompositionDimensions,
-    compositionWidth,
-    compositionHeight,
     currentModifications,
     modificationSource,
     setModificationSource,
