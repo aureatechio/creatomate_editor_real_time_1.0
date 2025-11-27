@@ -1,0 +1,49 @@
+/* Estilos para slider de volume estilo YouTube */
+input[type='range'].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Thumb - Chrome/Safari */
+input[type='range'].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+input[type='range'].slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Thumb - Firefox */
+input[type='range'].slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+input[type='range'].slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Track */
+input[type='range'].slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+}
+
+input[type='range'].slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+}

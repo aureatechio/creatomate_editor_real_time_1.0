@@ -1,0 +1,53 @@
+{
+  "name": "creatomate-interactive-editor",
+  "version": "1.0.0",
+  "description": "Interactive video editor with Creatomate Preview SDK - UMD bundle for Bubble.io",
+  "type": "module",
+  "main": "./dist/creatomate-interactive-editor.umd.cjs",
+  "module": "./dist/creatomate-interactive-editor.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/creatomate-interactive-editor.js",
+      "require": "./dist/creatomate-interactive-editor.umd.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "creatomate",
+    "video-editor",
+    "interactive-editor",
+    "bubble-plugin",
+    "video-sdk"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@creatomate/preview": "^1.5.0",
+    "@supabase/supabase-js": "^2.76.1",
+    "lucide-react": "^0.462.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-draggable": "^4.4.6",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.3"
+  }
+}

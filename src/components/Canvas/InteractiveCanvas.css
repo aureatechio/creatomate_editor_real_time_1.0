@@ -1,0 +1,6 @@
+/* ⚡ CSS LIMPO - SEM REGRAS AGRESSIVAS */
+/* Controles customizados do player YouTube-style */
+
+.custom-video-controls {
+  z-index: 9999 !important;
+}
